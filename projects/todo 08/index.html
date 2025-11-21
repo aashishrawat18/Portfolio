@@ -1,0 +1,124 @@
+<!-- ToDo-App -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Document</title>
+    <style>
+        *{
+            margin: 0;
+            box-sizing: border-box;
+            padding: 0px;
+        }
+        h1{
+            margin-top: 10px;
+            color: whitesmoke;
+            font-weight: bold;
+        }
+        body{
+            width: 100%;
+            min-height: 100vh;
+            background: linear-gradient(120deg, rgb(148, 114, 114), rgb(177, 213, 177), rgb(156, 156, 233));
+            display: flex;
+            align-items: center;
+            flex-direction: column;
+        }
+        .container{
+            width: 700px;
+            min-height: 300px;
+            box-shadow: rgb(38, 57, 77) 0px 20px 30px -10px; 
+            background-color: whitesmoke;
+            margin-top: 20px;
+            padding: 10px;
+        }
+        input{
+            width: 92%;
+            padding: 4px;
+            border: 2px solid #ccc;
+            border-radius: 5px;
+            box-shadow: rgba(0, 0, 0, 0.16) 0px 1px 10px;
+        }
+        .input-btn{
+            display: flex;
+            justify-content: space-around;
+        }
+        .input-btn button{
+            border: none;
+            background-color: seagreen;
+            color: whitesmoke;
+            border-radius: 5px;
+            padding: 0px 10px;
+            cursor: pointer;
+        }
+        .list{
+            margin-top: 10px;
+            list-style: none;
+        }
+        .listItem{
+            background-color: seagreen;
+            padding: 4px;
+            display: flex;
+            justify-content: space-between;
+            border-radius: 4px;
+            color: whitesmoke;
+            font-size: 18px;
+            margin-bottom: 5px;
+        }
+        .deltbtn{
+            border: none;
+            background-color: seagreen;
+            color: whitesmoke;
+            border-radius: 5px;
+            padding: 0px 10px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <h1>ToDo App</h1>
+    <div class="container">
+        <div class="input-btn">
+            <input id="inp" type="text">
+            <button id="addbtn">Add</button>
+        </div>
+        <ul class="list">
+
+        </ul>
+    </div>
+
+
+    <script>
+        var addbtn=document.querySelector("#addbtn");
+        var list=document.querySelector(".list");
+        var inp=document.querySelector("#inp");
+        addbtn.addEventListener("click", addToDo);
+        inp.addEventListener("keypress",function(event){
+            if(event.key=="Enter"){
+                addToDo()
+            }
+
+        })
+        
+        function addToDo(){
+            var value = inp.value.trim();
+            if (value === "") return alert("Please enter text");
+
+            // Use 'let' or 'const' to make them block-scoped
+            let li = document.createElement("li");
+            li.classList.add("listItem");
+            li.innerText = value;
+
+            let button = document.createElement("button");
+            button.classList.add("deltbtn");
+            button.innerText = "delete";
+            button.onclick = function() {
+                li.remove();
+            };
+
+            li.appendChild(button);
+            list.appendChild(li);
+            inp.value = "";
+        }
+    </script>
+
+</body>
+</html>
